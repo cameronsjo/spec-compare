@@ -264,6 +264,9 @@ Solutions for the "50 First Dates" problem — agents forgetting everything betw
 | **MCP Agent Mail** (Emanuel) | Async messaging + file leases | Git + SQLite dual persistence; advisory reservations instead of locks | [github](https://github.com/Dicklesworthstone/mcp_agent_mail) |
 | **Claude Code Tasks** | Session-level task coordination | SQLite-backed; dependency-aware; session-scoped with opt-in persistence | Built into Claude Code |
 | **Flux** | MCP-first Kanban | Team-level coordination with web dashboard | [paddo.dev](https://paddo.dev/blog/from-beads-to-tasks/) |
+| **Loom** (ClickHouse) | Self-hosted shared agent memory | Namespaces with separate read and write roles; lessons linked to code definitions carry a link state per indexed commit | [github](https://github.com/ClickHouse/loom) |
+
+**Loom note.** Apache-2.0, self-hosted on ClickHouse, delivered as an MCP server with Claude Code and Codex plugins and SDKs (~253★, repository created 2026-10-08; the docs name no release version). Agents and their orchestrator still run the workflow; Loom stores the memory. A lesson links to a function, class, or file once its repository is indexed, and each link reads `fresh`, `moved`, `changed`, `unresolved`, or `missing` for the indexed commit. A `changed` link calls for checking the lesson; it does not mark it false, and uncommitted edits don't trigger it. These claims were checked against Loom's docs and launch post on 2026-11-30, not run. Suggested in [#85](https://github.com/cameronsjo/spec-compare/issues/85) by someone who works on Loom, with the connection disclosed. Landscape rows carry no scores.
 
 ### The Memory Stack
 
@@ -388,6 +391,8 @@ Co-founded by Anthropic, Block, OpenAI. Supported by Google, Microsoft, AWS, Clo
 - [Anthropic: Effective Context Engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 - [A2A Protocol](https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/)
 - [AGENTS.md](https://agents.md/)
+- [Loom docs: shared memory for multi-agent workflows](https://loom.clickhouse.com/docs/use-cases/multi-agent) and [memory linked to code](https://loom.clickhouse.com/docs/use-cases/memory-linked-to-code) (fetched 2026-11-30)
+- [ClickHouse: Introducing Loom](https://clickhouse.com/blog/introducing-loom-agent-memory-that-keeps-up-with-your-code) (2026-11-13)
 - [paddo.dev — Claude Code Hidden Swarm](https://paddo.dev/blog/claude-code-hidden-swarm/)
 - [paddo.dev — Agent Teams: The Switch Got Flipped](https://paddo.dev/blog/agent-teams-the-switch-got-flipped/)
 

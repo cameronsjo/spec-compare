@@ -7,6 +7,7 @@ Independent research comparing **24 spec-driven development (SDD) tools** for AI
 > - **[Memex](docs/memex-review.md):** the vendor initiated contact and asked for feedback on Memex.
 > - **[SpecWeave](docs/gaps.md#specweave-anton-abyzovspecweave):** its maintainer requested the profile ([#57](https://github.com/cameronsjo/spec-compare/issues/57)).
 > - **[RPAC](docs/gaps.md#rpac-eai-orgagent-toolkit):** an agent-toolkit contributor wrote the first draft ([#80](https://github.com/cameronsjo/spec-compare/pull/80)). Tier and scores are this project's.
+> - **[Loom](docs/landscape.md#10-context--memory):** someone who works on Loom suggested its Context & Memory row ([#85](https://github.com/cameronsjo/spec-compare/issues/85)). Landscape rows carry no scores.
 > - **Watch-list entries** in [docs/gaps.md](docs/gaps.md) that their own authors submitted (archiet-microcodegen, reqlan, SpecBuddy, Consort, Enso Method, Speclr) say so in the entry. They carry no scores.
 
 ## Live site
