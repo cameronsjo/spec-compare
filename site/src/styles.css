@@ -1,4 +1,4 @@
-/* App layout on top of the Artificer design system (artificer.css supplies tokens + .btn/.cluster/.card/.dot/.theme-toggle). */
+/* App layout on top of the Artificer design system (artificer.css supplies tokens + .btn/.cluster/.card/.chip/.dot). */
 
 body {
   margin: 0;
@@ -27,31 +27,14 @@ body {
   padding-right: max(var(--s-lg), env(safe-area-inset-right));
 }
 
-/* ---- appbar + intro band ---- */
+/* ---- appbar ---- */
 .appbar__brand .whimsy {
   font-size: inherit;
   letter-spacing: inherit;
 }
-/* The hamburger keeps the .btn--ghost default (--fg-secondary): at 32px the glyph
-   reads clearly without full --fg, which is glaringly bright on the dark bar. */
-/* Toggle into the drawer (#17) — below --bp-tablet (800px) the appbar
-   collapses to the hamburger + drawer takeover (.appbar__menu-btn shows,
-   .app-shell > .sidenav hides — both vendored), so the theme toggle moves
-   to the drawer's SideNavFooter seat instead of the bar. MUST match the
-   hamburger/drawer breakpoint, or the 641-800px band shows both toggles
-   at once. Appbar always renders `actions` unconditionally — this hide
-   is app-side, not a chrome-component knob. */
-@media (max-width: 800px) {
-  .appbar__actions .theme-toggle {
-    display: none;
-  }
-}
-.intro {
-  margin-block: var(--s-lg) var(--s-xl);
-}
-/* Views without the masthead: the shell supplies the gap under the appbar. */
-.app-shell--flush {
-  margin-top: var(--s-lg);
+.lede {
+  margin: 0;
+  max-width: 70ch;
 }
 /* Title + one-line purpose above a view that opens on a control row. */
 .view-head {
@@ -59,56 +42,6 @@ body {
   flex-direction: column;
   gap: 4px;
 }
-.lede {
-  margin: 0;
-  max-width: 70ch;
-}
-.masthead-meta {
-  gap: var(--s-xs);
-  margin-top: var(--s-xs);
-}
-
-/* ---- app shell: [ sidenav | content ] ---- */
-/* AppShell/AppShellContent (rail="210px" gap="var(--s-lg)" props in App.tsx)
-   replace the old local grid override + .app-sidenav sticky wrapper aside.
-   The vendored .app-shell is designed as the WHOLE page's shell (its own
-   `min-height: 100dvh`, with `.app-shell > .appbar` claiming a dedicated grid
-   row) — this app keeps its .appbar and .intro band outside the shell (as
-   before), so nothing claims that row and the 100dvh floor would otherwise
-   add a large blank gap before the footer. Zero it back to content-sized. */
-.app-shell {
-  min-height: auto;
-}
-/* The vendored .app-shell__content is a bleed-grid with its own --s-lg gutter
-   on both sides, sized for a flush shell. Here .app (a .container) already
-   supplies the inline gutter, so the content sat indented twice: 48px from the
-   viewport on phones while the lede sat at 24px, and 24px short of the appbar's
-   right edge on desktop. Zero the inner gutter; the [bleed-*] lines stay. */
-.app-shell__content {
-  grid-template-columns:
-    [bleed-start] 0
-    [content-start] minmax(0, 1fr) [content-end]
-    0 [bleed-end];
-  /* With the gutter gone, the content's own edge is also the edge of
-     artificer's `overflow-x: clip`, which cut the outer half of focus rings
-     on the leftmost controls. Widen the clip box (the padding box) by one ring
-     and pull it back with an equal negative margin: content stays put. */
-  --ring-room: calc(var(--focus-width) + var(--focus-offset));
-  padding-inline: var(--ring-room);
-  margin-inline: calc(-1 * var(--ring-room));
-}
-
-/* The Artificer 0.22.1 `.sidenav a, .sidenav button` grammar (flex, hover,
-   focus-visible, aria-current) now covers SPA nav buttons natively — the
-   hand-rolled shim that used to replicate it is retired (upstream since
-   0.18.1; docs/artificer-adaptations.md #5). */
-
-/* Keep every group reachable even after several disclosures are opened. */
-.desktop-nav {
-  max-height: calc(100dvh - var(--sidenav-sticky-top) - var(--s-md));
-  overflow-y: auto;
-}
-
 .app > .colophon {
   margin-top: auto;
 }
@@ -192,142 +125,6 @@ body {
   font-family: var(--font-sans);
   font-size: 0.9rem;
   max-width: 70ch;
-}
-
-/* ---- compare view ---- */
-.compare-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s-md);
-}
-/* Each card is as tall as its own diagram. Stretching every card to the
-   tallest of eight diagrams left most cards with a block of dead space under
-   the caption, which never lined up across cards anyway. */
-.compare-grid {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--s-md);
-  overflow-x: auto;
-  padding-bottom: var(--s-md);
-  /* Height follows the tallest card in view (WorkflowCompare sets the var),
-     or the strip keeps the tallest off-screen diagram's height and the dot
-     pager floats far below the visible cards. Before the first measurement
-     the fallback is the natural height. */
-  height: var(--visible-cards-height-total, auto);
-  overflow-y: hidden;
-}
-.compare-col {
-  flex: 0 0 290px;
-  transition: border-color var(--dur-fast) var(--ease);
-}
-.compare-col--done {
-  background: var(--bg);
-  border-left: 2px solid var(--success);
-}
-.compare-col svg {
-  max-width: 100%;
-  height: auto;
-}
-/* Mobile: one card per screen with snap. The desktop multi-card filmstrip
-   (290px columns above) is wrong on a phone, so each tool fills the column and
-   swipes settle card-to-card. No negative-margin break-out: .app-shell__content
-   clips overflow-x at its own edge, which is now the column edge (see the
-   gutter override above), so a break-out would clip the cards' own padding.
-   MUST come after `.compare-col { flex: 0 0 290px }` — equal
-   specificity, so source order decides and the desktop shorthand re-sets flex-basis. */
-@media (max-width: 800px) {
-  .compare-grid {
-    scroll-snap-type: x mandatory;
-    /* Off-screen diagrams can be much taller. Follow the selected card so
-       those diagrams don't leave a blank gap above the pager. */
-    height: calc(var(--active-card-height) + var(--s-md));
-    overflow-y: hidden;
-  }
-  .compare-col {
-    flex-basis: 100%;
-    scroll-snap-align: center;
-  }
-}
-/* Dot pager — position indicator and jump control. Shown at every width while
-   the strip overflows (WorkflowCompare renders it only then): desktop overlay
-   scrollbars stay hidden until you scroll, so the filmstrip otherwise gives no
-   sign that five more tools sit past the right edge. */
-.compare-dots {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0;
-  margin-top: var(--s-sm);
-}
-.compare-dot {
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 44px;
-  /* Real, non-overlapping targets fit all eight tools even on a narrow phone.
-     An expanded pseudo-element over an 8px button intercepted neighboring taps. */
-  min-width: 24px;
-  min-height: 44px;
-  padding: 0;
-  border: none;
-  border-radius: var(--radius-sm);
-  background: transparent;
-  opacity: 0.4;
-  cursor: pointer;
-  transition: opacity var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
-}
-/* Keep the visual dot small inside its own touch target. */
-.compare-dot::before {
-  content: '';
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--fg-secondary);
-}
-.compare-dot--active {
-  opacity: 1;
-}
-.compare-dot--active::before {
-  background: var(--accent);
-}
-.compare-dot:focus-visible {
-  outline: var(--focus-width) solid var(--accent);
-  outline-offset: 4px;
-}
-.compare-col-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s-sm);
-  margin-bottom: 4px;
-}
-/* Layered on the .badge--steel primitive (markup: `badge badge--steel
-   lang-badge`) — keeps only the smaller size; color pairing comes from the
-   tier (fg-on-steel-fill measured 3.4:1, below the AA floor — upstream
-   .badge--steel since 0.25.0; see docs/artificer-adaptations.md). */
-.lang-badge {
-  font-size: 0.72rem;
-}
-.loop-style {
-  font-size: 0.75rem;
-  color: var(--fg-secondary);
-  font-family: var(--font-sans);
-  margin-bottom: var(--s-sm);
-  min-height: 2.4em;
-}
-.compare-caption {
-  margin-top: var(--s-sm);
-  min-height: 3.2em;
-  font-size: 0.8rem;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.path-len {
-  color: var(--fg-secondary);
-  font-size: 0.72rem;
 }
 
 /* ---- single tool player ---- */
@@ -1150,14 +947,472 @@ body {
 
 /* ---- tablet breakpoint (Artificer --bp-tablet: 800px) ---- */
 @media (max-width: 800px) {
-  /* The .app-shell collapse is upstream's job (vendored artificer.css hides the
-     rail and re-templates to [main-start] minmax(0,1fr) [main-end] at this same
-     breakpoint). A local grid-template-columns here — written before the 0.24.x
-     migration, without those named lines — orphaned .app-shell__content's
-     `grid-column: main-start / main-end` onto implicit columns, shoving the
-     content right of an empty 1fr track on phones. Deleted, not fixed: the
-     shim's whole reason (no upstream collapse) no longer exists. */
   .flow-opts {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ---- sections: tab row on a desktop, bottom tab bar on a phone ---- */
+.tabbar {
+  display: flex;
+  gap: var(--s-xs);
+  margin-top: var(--s-md);
+  border-bottom: 1px solid var(--border);
+}
+.tabbar__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-xs);
+  min-height: 44px;
+  padding: 0 var(--s-md);
+  color: var(--fg-secondary);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.tabbar__tab:hover {
+  color: var(--fg);
+}
+.tabbar__tab[aria-current='page'] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.tabbar__tab:focus-visible {
+  outline: var(--focus-width) solid var(--accent);
+  outline-offset: calc(-1 * var(--focus-width));
+}
+.app-main {
+  margin-top: var(--s-lg);
+}
+.app-main:focus {
+  outline: none;
+}
+.back-link {
+  margin-bottom: var(--s-md);
+}
+
+/* Height of the phone tab bar, shared by the bar, the page's bottom room and the face-off tray. */
+.app {
+  --tabbar-h: 60px;
+}
+@media (max-width: 800px) {
+  .tabbar {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: var(--z-overlay);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin: 0;
+    padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    background: var(--bg-raised);
+    border-top: 1px solid var(--border);
+    border-bottom: 0;
+  }
+  .tabbar__tab {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    min-height: var(--tabbar-h);
+    padding: 0;
+    font-size: var(--t-label-sm-size);
+    border-bottom: 0;
+    border-top: 2px solid transparent;
+    margin: 0;
+  }
+  .tabbar__tab[aria-current='page'] {
+    border-top-color: var(--accent);
+  }
+  /* Room for the fixed bar, so the colophon never sits under it. */
+  .app {
+    padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--s-lg));
+  }
+}
+
+/* ---- the deck ---- */
+.deck-title {
+  margin: 0;
+  font-size: var(--t-headline-md-size);
+}
+.deck-lede {
+  margin: 4px 0 0;
+  max-width: 60ch;
+  color: var(--fg-secondary);
+  font-family: var(--font-sans);
+}
+.deck-filters {
+  margin-top: var(--s-sm);
+}
+.deck-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--s-md);
+}
+/* Two cards across on a phone, like a hand of cards. */
+@media (max-width: 520px) {
+  .deck-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-sm);
+  }
+}
+.deck-grid > li {
+  display: flex;
+}
+.tool-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.tool-card--p1 {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.tool-card--p2 {
+  border-color: var(--steel);
+  box-shadow: 0 0 0 1px var(--steel);
+}
+.tool-card__pick {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-sm);
+  width: 100%;
+  padding: var(--s-md) var(--s-md) var(--s-sm);
+  border: 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.tool-card__pick:focus-visible {
+  outline: var(--focus-width) solid var(--accent);
+  outline-offset: calc(-1 * var(--focus-width));
+}
+.tool-card__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-xs);
+}
+.tool-card__name {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.tool-card__tier,
+.tool-card__seat {
+  flex: none;
+  font-size: var(--t-label-xs-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--fg-secondary);
+}
+.tool-card__tier--core {
+  color: var(--accent);
+}
+.tool-card__seat {
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  color: var(--bg);
+  background: var(--accent);
+}
+.tool-card--p2 .tool-card__seat {
+  background: var(--steel);
+}
+.tool-card__tagline {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--fg-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.tool-card__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 40px;
+  margin-top: auto;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--border);
+}
+.tool-card__bar {
+  flex: 1;
+  min-height: 3px;
+  border-radius: 2px 2px 0 0;
+  background: var(--fg-muted);
+  opacity: 0.55;
+}
+.tool-card__bar--best {
+  background: var(--accent);
+  opacity: 1;
+}
+.tool-card--p2 .tool-card__bar--best {
+  background: var(--steel);
+}
+.tool-card__foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-xs);
+}
+.tool-card__best {
+  font-size: var(--t-label-xs-size);
+  color: var(--fg-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tool-card__overall {
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.tool-card__open {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 var(--s-md);
+  font-size: 0.8rem;
+}
+
+/* The pick tray rides above the tab bar until both seats are filled. */
+.faceoff-tray {
+  position: sticky;
+  bottom: var(--s-md);
+  z-index: var(--z-raised);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-sm);
+  padding: var(--s-sm) var(--s-md);
+  background: var(--bg-overlay);
+  border: 1px solid var(--border-lifted);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-popover);
+}
+@media (max-width: 800px) {
+  .faceoff-tray {
+    bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--s-sm));
+  }
+}
+.faceoff-tray__picks {
+  flex: 1 1 12ch;
+  margin: 0;
+  min-width: 0;
+}
+.seat-1 {
+  color: var(--accent);
+}
+.seat-2 {
+  color: var(--steel);
+}
+
+/* ---- face-off ---- */
+.faceoff-nav {
+  justify-content: space-between;
+}
+.faceoff-nav__end {
+  gap: var(--s-xs);
+}
+.faceoff-heroes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s-sm);
+}
+.faceoff-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  padding: var(--s-md) var(--s-sm);
+  text-align: center;
+  background: var(--bg-raised);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-lg);
+}
+.faceoff-hero--p2 {
+  border-color: var(--steel);
+}
+.faceoff-hero__seat {
+  font-size: var(--t-label-xs-size);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.faceoff-hero--p2 .faceoff-hero__seat {
+  color: var(--steel);
+}
+.faceoff-hero__name {
+  font-weight: 700;
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+.faceoff-hero__overall {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.faceoff-hero__wins {
+  font-size: var(--t-label-sm-size);
+  color: var(--fg-secondary);
+}
+.faceoff-vs {
+  font-weight: 700;
+  font-style: italic;
+  color: var(--fg-secondary);
+}
+.faceoff-rounds {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 6px;
+  table-layout: fixed;
+}
+.faceoff-side {
+  width: 40%;
+  padding: 0;
+}
+.faceoff-dim {
+  width: 20%;
+  padding: 0 var(--s-xs);
+  text-align: center;
+  font-size: var(--t-label-xs-size);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--fg-secondary);
+  overflow-wrap: anywhere;
+}
+.faceoff-track {
+  display: flex;
+  align-items: center;
+  gap: var(--s-xs);
+}
+.faceoff-lane {
+  flex: 1;
+  display: flex;
+}
+/* P1's bars grow toward the middle from the left, P2's from the middle to the right. */
+.faceoff-track--a .faceoff-lane {
+  justify-content: flex-end;
+}
+.faceoff-num {
+  flex: none;
+  width: 2.2em;
+  font-weight: 700;
+  text-align: center;
+}
+.faceoff-bar {
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--fg-muted);
+  opacity: 0.4;
+}
+.faceoff-bar--p1 {
+  background: var(--accent);
+  opacity: 1;
+}
+.faceoff-bar--p2 {
+  background: var(--steel);
+  opacity: 1;
+}
+.faceoff-verdict {
+  margin: 0;
+  padding-left: var(--s-md);
+  border-left: 3px solid var(--accent);
+  font-family: var(--font-sans);
+  font-size: var(--t-body-lg-size);
+  line-height: 1.45;
+  max-width: 60ch;
+}
+.faceoff-note {
+  margin: 0;
+  font-family: var(--font-sans);
+}
+.faceoff-flows__title {
+  margin: 0;
+}
+.faceoff-flows__desc {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--fg-secondary);
+  max-width: 60ch;
+}
+.faceoff-flows__cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-sm);
+}
+.faceoff-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-sm);
+  padding: var(--s-sm) var(--s-md);
+  background: var(--bg-raised);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+}
+.faceoff-col--p2 {
+  border-top-color: var(--steel);
+}
+.faceoff-col__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-xs);
+}
+.faceoff-col__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.faceoff-step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-xs);
+}
+.faceoff-step__kind {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 0.45em;
+  border-radius: 50%;
+}
+.faceoff-step__body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.faceoff-step__label {
+  font-size: 0.85rem;
+}
+.faceoff-step__cmd {
+  font-size: 0.72rem;
+  color: var(--fg-secondary);
+  overflow-wrap: anywhere;
+}
+.faceoff-col__count {
+  font-size: var(--t-label-xs-size);
+  color: var(--fg-secondary);
+}
+@media (max-width: 520px) {
+  .faceoff-col {
+    padding: var(--s-sm);
   }
 }

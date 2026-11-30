@@ -12,7 +12,8 @@ const assert = require('node:assert/strict');
     for (const width of [1280, 390]) {
       const page = await browser.newPage({ viewport: { width, height: 900 } });
       await page.route('https://**', route => route.abort());
-      await page.goto(url, { waitUntil: 'domcontentloaded' });
+      // The scenario tabs live in the face-off's workflow section; two core tools show them.
+      await page.goto(new URL('#/vs/openspec/spec-kit', url).href, { waitUntil: 'domcontentloaded' });
       const tabs = page.getByRole('tablist', { name: 'Scenario', exact: true });
       await tabs.getByRole('tab').first().focus();
       await page.evaluate(() => document.fonts.ready);
