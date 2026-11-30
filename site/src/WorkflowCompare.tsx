@@ -91,6 +91,11 @@ export function WorkflowCompare({ scenarioId, onScenarioChange }: Props) {
     if (!el) return
     let lastVisible = ''
     let lastActive = ''
+    // Mobile strip height follows the active card, but only once a swipe
+    // settles. Resizing mid-swipe made the strip and everything under it jump
+    // while the finger was still moving, and made the snap re-settle.
+    let settled = true
+    let settleTimer: ReturnType<typeof setTimeout> | undefined
     const update = () => {
       const grid = el.getBoundingClientRect()
       const center = grid.left + el.clientWidth / 2
@@ -122,7 +127,7 @@ export function WorkflowCompare({ scenarioId, onScenarioChange }: Props) {
         el.style.setProperty('--visible-cards-height-total', visible)
         lastVisible = visible
       }
-      if (activeHeight && activeHeight !== lastActive) {
+      if (settled && activeHeight && activeHeight !== lastActive) {
         el.style.setProperty('--active-card-height', activeHeight)
         lastActive = activeHeight
       }
@@ -134,11 +139,21 @@ export function WorkflowCompare({ scenarioId, onScenarioChange }: Props) {
     // a scroll event. The mobile strip must follow its visible card each time.
     const observer = new ResizeObserver(update)
     Array.from(el.children).forEach((card) => observer.observe(card))
-    el.addEventListener('scroll', update, { passive: true })
+    const onScroll = () => {
+      settled = false
+      clearTimeout(settleTimer)
+      settleTimer = setTimeout(() => {
+        settled = true
+        update()
+      }, 150)
+      update()
+    }
+    el.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', update)
     return () => {
+      clearTimeout(settleTimer)
       observer.disconnect()
-      el.removeEventListener('scroll', update)
+      el.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', update)
     }
   }, [])
