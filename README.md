@@ -16,10 +16,10 @@ An interactive, Artificer-themed visualizer of this research:
 
 [![The compare view: one scenario stepped through every core tool side by side](docs/assets/compare-workflows.png)](https://cameronsjo.github.io/spec-compare/)
 
-- **Compare workflows** — step the same scenario (trivial change, greenfield, refactor, bug fix, parallel dev, cross-cutting) through all eight core tools in lockstep and watch OpenSpec's short path contrast with BMad's long one.
-- **Feature matrix** — sortable, filterable capability table aggregated live from the data.
-- **Scoring heatmap** — all twenty-four tools across seven use-case dimensions, color-graded 1–5.
-- **Decision guide** — an interactive flowchart that walks you to a recommended tool.
+- **The deck** — every tool as a trading card: its seven use-case scores as stat bars, its best kind of work, and its overall score. Filter to core or emerging tools.
+- **Face-off** — pick any two cards to see who wins each kind of work, a one-line verdict, and (for two core tools) the same change run through both, step by step. Every matchup has its own link, such as `#/vs/openspec/spec-kit`.
+- **Scores** — all twenty-four tools across seven use-case dimensions, color-graded 1–5, with the sortable, filterable feature matrix one tap away.
+- **Guide** — an interactive flowchart that walks you to a recommended tool.
 - **Tool profiles** — per-tool metadata, scores, key features, and limitations. Core tools add a workflow player you can step through.
 
 Every value is extracted from the research docs below — no fabricated attributes.

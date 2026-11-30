@@ -3,66 +3,46 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <!-- Artificer theme bootstrap — FIRST in <head>, before any CSS. Same
-         script as the root site (cameronsjo.github.io) and the blog: it sets
-         data-theme before first paint. A first visit is dark and WRITES
-         'dark' to the key, because theme.js reads a missing key as 'auto'
-         and would otherwise flip a light-OS visitor after load. A stored
-         'auto' resolves against the OS here; the old bootstrap wrote the raw
-         'auto' string into data-theme. Unrecognised values read as 'auto',
-         as in theme.js. The 'artificer.theme' key MUST match theme.js. -->
+    <!-- Theme follows the OS, and nothing is stored. FIRST in <head>, before any
+         CSS, so the right palette paints first. data-theme is set (not left off)
+         because artificer-whimsy.css keys some rules on data-theme="light" only.
+         The site used to read the shared 'artificer.theme' key, which a first
+         visit set to 'dark'; this page no longer reads or writes it, so the
+         other sites on this host keep their own choice. -->
     <script>
       (function () {
-        var KEY = 'artificer.theme';
-        var stored = null;
-        try {
-          stored = localStorage.getItem(KEY);
-        } catch (e) {}
-        var mode =
-          stored === null
-            ? 'dark'
-            : stored === 'dark' || stored === 'light' || stored === 'auto'
-              ? stored
-              : 'auto';
-        if (stored === null) {
-          try {
-            localStorage.setItem(KEY, mode);
-          } catch (e) {}
-        }
-        var theme =
-          mode === 'auto'
-            ? window.matchMedia &&
-              window.matchMedia('(prefers-color-scheme: light)').matches
-              ? 'light'
-              : 'dark'
-            : mode;
-        document.documentElement.setAttribute('data-theme', theme);
+        var root = document.documentElement;
+        var mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)');
+        var apply = function () {
+          root.setAttribute('data-theme', mq && mq.matches ? 'light' : 'dark');
+        };
+        apply();
+        if (mq && mq.addEventListener) mq.addEventListener('change', apply);
       })();
     </script>
     <title>Spec-Driven Development Tools</title>
     <meta
       name="description"
-      content="Spec-driven-development tools compared: Spec-Kit, Spec Kitty, BMad, OpenSpec, Kiro, Tessl, Superpowers, Traycer and more. Step the same change through every core tool in lockstep, then compare features and use-case scores."
+      content="Spec-driven-development tools as trading cards: Spec-Kit, Spec Kitty, BMad, OpenSpec, Kiro, Tessl, Superpowers, Traycer and more. Pick two, face them off across seven kinds of work, and share the matchup."
     />
     <link rel="icon" type="image/svg+xml" href="/artificer/assets/favicon.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Spec-Driven Development Tools" />
     <meta
       property="og:description"
-      content="Spec-driven-development tools compared: workflows, feature matrix, and use-case scoring, derived from deep research. Step the same change through every core tool in lockstep."
+      content="Spec-driven-development tools as trading cards. Pick two, face them off across seven kinds of work, and share the matchup. Scores derived from deep research."
     />
     <meta property="og:image" content="https://cameronsjo.github.io/spec-compare/artificer/assets/og-image.svg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Spec-Driven Development Tools" />
     <meta
       name="twitter:description"
-      content="Spec-driven-development tools compared: workflows, feature matrix, and use-case scoring, derived from deep research. Step the same change through every core tool in lockstep."
+      content="Spec-driven-development tools as trading cards. Pick two, face them off across seven kinds of work, and share the matchup. Scores derived from deep research."
     />
     <meta name="twitter:image" content="https://cameronsjo.github.io/spec-compare/artificer/assets/og-image.svg" />
     <link rel="stylesheet" href="/artificer/artificer.css" />
     <link rel="stylesheet" href="/artificer/artificer-whimsy.css" />
     <link rel="stylesheet" href="/artificer/print.css" media="print" />
-    <script src="/artificer/artificer-theme.js" defer></script>
     <script src="/artificer/artificer-icons.js" defer></script>
     <script src="/artificer/artificer-focus.js" defer></script>
     <script src="/artificer/artificer-whimsy.js" defer></script>
