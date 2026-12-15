@@ -22,7 +22,7 @@
 | Matt Pocock's Skills | Emerging | MIT | No | Engineers who want discipline without a framework | Active Dev (v1.2.3) |
 | Memex | Emerging | Fair-code (Sustainable Use License + Enterprise) | No | Team decision + verification layer | Active Dev (Rolling, no tagged releases — assessed 2026-08-12) |
 | MoAI-ADK | Emerging | Apache-2.0 | **Yes** | Disciplined TDD with Claude Code | Active Dev (v3.1.2) |
-| [OpenSpec](tools/openspec.md) | Core | MIT | No | Brownfield changes | Production (v1.11.0) |
+| [OpenSpec](tools/openspec.md) | Core | MIT | No | Brownfield changes | Production (v2.4.1) |
 | [Ralph Loop](tools/ralph-loop.md) | Emerging | Various (open source) | No | Autonomous hands-off execution | Production (Technique — unversioned) |
 | RPAC (agent-toolkit) | Emerging | MIT | No | Ticket-driven work with a human reviewing each step | Active Dev (Unversioned — main @ a0719f6) |
 | Smart Ralph | Emerging | MIT | No | Hands-off spec-to-code loops | Active Dev (v4.0.0) |
@@ -79,7 +79,7 @@ How each tool communicates instructions to AI coding agents (tools that declare 
 |---|---|---|---|---|
 | [BMad Method](tools/bmad-method.md) | ✅ | ✅ | ❌ | 50 |
 | [Kiro](tools/kiro.md) | ❌ | ❌ | ❌ | 0 |
-| [OpenSpec](tools/openspec.md) | ⚠️ removed | ⚠️ removed | ✅ | 10 |
+| [OpenSpec](tools/openspec.md) | ⚠️ removed | ⚠️ removed | ✅ | 0 |
 | RPAC (agent-toolkit) | ❌ | ❌ | ✅ | 10 |
 | [Spec Kitty](tools/spec-kitty.md) | ✅ | ✅ | ❌ | 13 |
 | [Spec-Kit](tools/spec-kit.md) | ✅ | ✅ | ❌ | 10 |
