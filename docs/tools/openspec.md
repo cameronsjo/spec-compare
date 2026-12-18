@@ -5,13 +5,28 @@
 **Website:** https://openspec.dev/
 **Status:** Production-ready
 **License:** MIT
-**Current Version:** v1.11.0 (Aug 2026)
+**Current Version:** v2.4.1 (Dec 2026)
 
 ## Core Approach
 
 Dual-folder model separating current specs (`openspec/specs/`) from proposed changes (`openspec/changes/`). Excels at managing updates to existing features.
 
 **Key Philosophy:** Align humans and AI coding assistants with spec-driven development so you agree on what to build before any code is written.
+
+## 2.x: Skills Only, Router, Lifecycle Actions (Nov–Dec 2026)
+
+The 2.x line changes how OpenSpec reaches the agent, not the change workflow. Proposal → delta specs (ADDED / MODIFIED / REMOVED / RENAMED) → apply → archive is the same shape as 1.x.
+
+- **v2.0.0 — skills only.** OpenSpec no longer writes `/opsx:*` command files. Each command became a skill with the same instructions: `/opsx:propose` is now `/openspec-propose` (`$openspec-propose` in Codex). Skills are written once to `.agents/skills/` and linked into each tool's own folder. Amazon Q Developer support was retired because it can't load skills.
+- **v2.1.0 — global skills.** `openspec update` asks whether a project's skills stay in the repo or move to a global install for every project on the machine. `openspec init --tools <id>` now installs globally by default; `--scope project` keeps them in the repo.
+- **v2.2.0 — `/openspec` router.** One entry skill that answers questions, reports where a change stands, or routes to the right workflow skill, so you no longer need to know which of the 12 to call. Skills can keep detail in a `references/` folder next to `SKILL.md`.
+- **v2.3.0 — lifecycle actions.** Named agent instructions in `openspec/config.yaml` under `lifecycle:`, attached to hooks such as `change.create.before`, `change.apply.completed`, and `change.archive.before`, in `suggest` or `auto` mode. OpenSpec resolves which actions apply; the agent runs them. Deterministic spec merging in the `openspec archive` CLI moved to maintenance mode; the archive skill does the reconciling.
+- **v2.4.0 — presets and per-worktree checkouts.** A preset bundles a schema with context, rules, operation guidance, and lifecycle actions, linked from a git repo or folder (`openspec preset add`, `update`, `extract`). Stores can set `checkout: dedicated` so each worktree or clone gets its own planning checkout and agents can work in parallel without writing to the same files. Stores are still beta.
+- **v2.4.1** — patch: config guidance in the skill, a prompt before `init` or `update` discards global skill edits, faster `config` commands.
+
+The default `core` profile installs six workflows: propose, explore, apply, update, sync, archive. The expanded set adds new, continue, ff, verify, bulk-archive, and onboard. The router comes with every profile.
+
+**Entry changes for v2.4.1:** version, phase commands renamed to skills, slash-command count 10 → 0, key features and the worktree limitation updated. Scores and feature flags unchanged: the workflow shape is the same, and per-worktree store checkouts are new and beta.
 
 ## Pre-1.0 vs v1.0: What Changed
 
@@ -143,7 +158,7 @@ Configuration consolidated from 2 files (`openspec/project.md` + `openspec/AGENT
 
 ### AI Tool Integration
 
-- Native slash commands / skill files for 21 AI coding tools
+- Skill files for 30+ AI coding tools (slash commands until 2.0)
 - No API keys required
 - No MCP (Model Context Protocol) dependency
 
@@ -154,14 +169,15 @@ Allows iterative refinement of specifications during the review phase before imp
 ## Installation
 
 ```bash
-npm install -g @fission-ai/openspec@latest
+curl -fsSL https://openspec.dev/cli/install.sh | sh   # standalone binary, no Node
+# or: npm install -g @fission-ai/openspec@latest (Node 22.20+), or brew install openspec
 cd my-project
 openspec init
 ```
 
 The initialization process creates:
 - OpenSpec directory structure
-- Skill files for chosen AI tools
+- Skills in `.agents/skills/` (or a global install) for chosen AI tools
 - Configuration file (`openspec/config.yaml`)
 
 ## CLI Commands
@@ -197,7 +213,7 @@ The initialization process creates:
 - Simpler feature set compared to BMad or Spec Kitty
 - Limited orchestration capabilities
 - No explicit multi-agent coordination
-- No built-in git worktree support (standard git workflow)
+- No built-in worktree management; v2.4 lets each worktree use its own store checkout, but stores are beta
 
 ## Historical Changes (v1.1.0–v1.2.0, February 2026)
 
@@ -219,6 +235,9 @@ The initialization process creates:
 ## Sources
 
 - [OpenSpec GitHub Repository](https://github.com/Fission-AI/OpenSpec)
+- [CHANGELOG](https://github.com/Fission-AI/OpenSpec/blob/main/CHANGELOG.md) (v2.0.0–v2.4.1)
+- [Upgrade to 2.0](https://openspec.dev/docs/upgrade-to-2)
+- [Stores guide](https://openspec.dev/docs/stores)
 - [openspec.dev](https://openspec.dev/)
 - [Release v1.2.0 — Profiles, Pi & Kiro Support](https://github.com/Fission-AI/OpenSpec/releases/tag/v1.2.0)
 - [Release v1.0.0 — The OPSX Release](https://github.com/Fission-AI/OpenSpec/releases/tag/v1.0.0)

@@ -4,7 +4,7 @@
   "vendor": "Fission-AI",
   "repo": "https://github.com/Fission-AI/OpenSpec",
   "website": "https://openspec.dev/",
-  "version": "v1.11.0",
+  "version": "v2.4.1",
   "license": "MIT",
   "maturity": "Production",
   "tier": "core",
@@ -23,12 +23,12 @@
     "openSource": true,
     "parallel": false
   },
-  "agentConfig": { "agentsMd": "removed", "claudeMd": "removed", "skillMd": "yes", "slashCommands": 10 },
+  "agentConfig": { "agentsMd": "removed", "claudeMd": "removed", "skillMd": "yes", "slashCommands": 0 },
   "phases": [
-    { "id": "draft", "label": "Draft change", "kind": "specify", "command": "/opsx:new", "note": "Initialize a change; draft the proposal, spec deltas, and tasks." },
+    { "id": "draft", "label": "Draft change", "kind": "specify", "command": "/openspec-propose", "note": "Create a change and draft the proposal, spec deltas, design, and tasks in one step. /openspec-explore can come first." },
     { "id": "review", "label": "Review delta", "kind": "review", "note": "Iterative refinement of the spec deltas before implementation." },
-    { "id": "implement", "label": "Implement", "kind": "implement", "command": "/opsx:apply", "note": "Implement the tasks against the agreed deltas." },
-    { "id": "archive", "label": "Archive spec", "kind": "archive", "command": "/opsx:archive", "note": "Sync delta specs back into main specs; archive the change." }
+    { "id": "implement", "label": "Implement", "kind": "implement", "command": "/openspec-apply-change", "note": "Implement the tasks against the agreed deltas." },
+    { "id": "archive", "label": "Archive spec", "kind": "archive", "command": "/openspec-archive-change", "note": "Sync delta specs back into main specs; archive the change." }
   ],
   "edges": [
     { "from": "draft", "to": "review" },
@@ -46,15 +46,17 @@
   "scores": { "trivial": 5, "medium": 5, "large": 3, "parallel": 3, "emergency": 2, "solo": 4, "contextMgmt": 2, "overall": 3.4 },
   "keyFeatures": [
     "Dual-folder model: specs/ vs changes/ with a full audit trail",
-    "Action-based /opsx: workflow — 10 flexible actions over a DAG of artifacts",
+    "Skills only since 2.0: 12 workflow skills over a DAG of artifacts, plus an /openspec router that picks the right one",
     "Semantic spec syncing (ADDED / MODIFIED / REMOVED / RENAMED requirements)",
-    "Single .claude/skills/ directory — adopts the SKILL.md standard",
+    "One shared .agents/skills/ copy linked into 30+ tools, or a global install",
+    "Lifecycle actions and presets: project hooks before and after create, apply, and archive, reusable across projects",
+    "Stores (beta): planning in its own repo, shared across code repos; each worktree can use its own checkout",
     "No API keys, no MCP dependency"
   ],
   "limitations": [
     "Less comprehensive than Spec-Kit for greenfield projects",
     "Simpler feature set than BMad or Spec Kitty",
     "Limited orchestration; no multi-agent coordination",
-    "No built-in git worktree support"
+    "No built-in worktree management; per-worktree store checkouts (v2.4) are beta"
   ]
 }

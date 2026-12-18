@@ -7,7 +7,8 @@ Independent research comparing **24 spec-driven development (SDD) tools** for AI
 > - **[Memex](docs/memex-review.md):** the vendor initiated contact and asked for feedback on Memex.
 > - **[SpecWeave](docs/gaps.md#specweave-anton-abyzovspecweave):** its maintainer requested the profile ([#57](https://github.com/cameronsjo/spec-compare/issues/57)).
 > - **[RPAC](docs/gaps.md#rpac-eai-orgagent-toolkit):** an agent-toolkit contributor wrote the first draft ([#80](https://github.com/cameronsjo/spec-compare/pull/80)). Tier and scores are this project's.
-> - **Watch-list entries** in [docs/gaps.md](docs/gaps.md) that their own authors submitted (archiet-microcodegen, reqlan, SpecBuddy, Consort, Enso Method, Speclr) say so in the entry. They carry no scores.
+> - **[Loom](docs/landscape.md#10-context--memory):** someone who works on Loom suggested its Context & Memory row ([#85](https://github.com/cameronsjo/spec-compare/issues/85)). Landscape rows carry no scores.
+> - **Watch-list entries** in [docs/gaps.md](docs/gaps.md) that their own authors submitted (archiet-microcodegen, reqlan, SpecBuddy, Consort, Enso Method, Speclr, nTra) say so in the entry. They carry no scores.
 
 ## Live site
 
@@ -162,7 +163,7 @@ The full 24-tool version of this table is generated from the tool data in [docs/
 | **Spec-Kit** | Open Source | No | Greenfield projects | Production (v1.0.1) |
 | **Spec Kitty** | Open Source | **Yes** | Parallel development | Active Dev (v3.2.5) |
 | **BMad Method** | Open Source | No | Enterprise workflows | Stable (v6.11.0) |
-| **OpenSpec** | MIT | No | Brownfield changes | Production (v1.11.0) |
+| **OpenSpec** | MIT | No | Brownfield changes | Production (v2.4.1) |
 | **Kiro** | Proprietary | No | IDE experience | GA (v1.0.x) |
 | **Tessl** | Proprietary | No | Spec-as-source | Active Dev (public) |
 | **Superpowers** | MIT | **Yes** | Disciplined autonomous dev | Active Dev (v6.3.0) |
