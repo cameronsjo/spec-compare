@@ -28,7 +28,13 @@ type SimpleView = (typeof SIMPLE)[number]
 
 /** Unknown or malformed hashes fall back to the deck rather than a dead end. */
 export function parseHash(hash: string): Route {
-  const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent)
+  let parts: string[]
+  try {
+    parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent)
+  } catch {
+    // A stray '%' (a hand-typed or truncated link) makes decodeURIComponent throw.
+    return { view: 'deck' }
+  }
   const [head, ...rest] = parts
   if (!head) return { view: 'deck' }
   if ((SIMPLE as readonly string[]).includes(head) && rest.length === 0) return { view: head as SimpleView }

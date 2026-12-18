@@ -25,7 +25,7 @@ describe('hash routes', () => {
   })
 
   it('falls back to the deck on malformed hashes instead of a dead end', () => {
-    for (const h of ['#/nope', '#/tool', '#/tool/a/b', '#/vs/a', '#/vs/a/a', '#/scores/extra', '#main']) {
+    for (const h of ['#/nope', '#/tool', '#/tool/a/b', '#/vs/a', '#/vs/a/a', '#/scores/extra', '#main', '#/tool/%E0', '#/vs/a/%']) {
       expect(parseHash(h)).toEqual({ view: 'deck' })
     }
   })

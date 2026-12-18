@@ -14,7 +14,7 @@ Independent research comparing **24 spec-driven development (SDD) tools** for AI
 An interactive, Artificer-themed visualizer of this research:
 **[cameronsjo.github.io/spec-compare](https://cameronsjo.github.io/spec-compare/)**
 
-[![The compare view: one scenario stepped through every core tool side by side](docs/assets/compare-workflows.png)](https://cameronsjo.github.io/spec-compare/)
+[![The deck: every tool as a trading card with its seven use-case scores](docs/assets/deck.png)](https://cameronsjo.github.io/spec-compare/)
 
 - **The deck** — every tool as a trading card: its seven use-case scores as stat bars, its best kind of work, and its overall score. Filter to core or emerging tools.
 - **Face-off** — pick any two cards to see who wins each kind of work, a one-line verdict, and (for two core tools) the same change run through both, step by step. Every matchup has its own link, such as `#/vs/openspec/spec-kit`.
