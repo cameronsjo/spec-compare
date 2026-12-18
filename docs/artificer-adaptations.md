@@ -3,6 +3,23 @@
 How this project bends the Artificer design system, and why. Each entry mirrors a
 feedback issue filed upstream.
 
+## 2026-11-30 · Tab bar replaces the drawer, sidebar, and theme toggle
+
+The trading-card redesign has three top-level sections (Deck, Scores, Guide), so
+it drops `NavDrawer`, `SideNav`, `AppShell`, the local `DesktopNav` adapter, and
+`ThemeToggle`. `Appbar` stays, with no `menu` or `actions`. The sections render
+as a plain `<nav>` of links: a row under the appbar above 800px and a fixed
+bottom bar (with the bottom safe-area inset) below it. Artificer ships no
+bottom-tab-bar primitive; this is a candidate to file upstream.
+
+The theme follows the OS. `index.html` sets `data-theme` from
+`prefers-color-scheme` and updates it on change; it never reads or writes the
+shared `artificer.theme` key. `data-theme` is still set, rather than left off,
+because `artificer-whimsy.css` has rules that only match `data-theme="light"`.
+`artificer-theme.js` is no longer loaded (it is still vendored, and its types
+still supply the `Window` globals). The entry below describes the retired
+desktop rail and is kept for history.
+
 ## 2026-10-14 · Compact desktop sections with one navigation landmark
 
 `DesktopNav` renders one `<nav aria-label="Tools">` using Artificer's native

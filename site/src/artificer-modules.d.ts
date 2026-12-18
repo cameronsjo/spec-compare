@@ -1,7 +1,7 @@
 /**
  * Ambient types for the vanilla Artificer modules loaded via plain `<script
  * defer>` tags in index.html (public/artificer/*.js, vendored by
- * scripts/revendor-artificer.sh) — theme.js binds the theme toggle,
+ * scripts/revendor-artificer.sh) — theme.js types are kept for the Window globals (the script tag is gone: the theme follows the OS),
  * icons.js hydrates `<i data-icon>`, tabs.js supplies the pure keyboard
  * state machine (controls.tsx), whimsy.js drives the wordmark shimmer +
  * seasonal footer greeting.
