@@ -163,7 +163,7 @@ The full 24-tool version of this table is generated from the tool data in [docs/
 | **Spec-Kit** | Open Source | No | Greenfield projects | Production (v1.0.1) |
 | **Spec Kitty** | Open Source | **Yes** | Parallel development | Active Dev (v3.2.5) |
 | **BMad Method** | Open Source | No | Enterprise workflows | Stable (v6.11.0) |
-| **OpenSpec** | MIT | No | Brownfield changes | Production (v1.11.0) |
+| **OpenSpec** | MIT | No | Brownfield changes | Production (v2.4.1) |
 | **Kiro** | Proprietary | No | IDE experience | GA (v1.0.x) |
 | **Tessl** | Proprietary | No | Spec-as-source | Active Dev (public) |
 | **Superpowers** | MIT | **Yes** | Disciplined autonomous dev | Active Dev (v6.3.0) |
