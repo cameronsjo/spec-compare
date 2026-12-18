@@ -334,6 +334,20 @@ Promoted to full core profile (May 2026). See [Traycer Tool Profile](tools/trayc
 
 ---
 
+### nTra (marginal)
+
+**What it is:** A closed-source hosted service (`ntra.ai`) for spec-driven product engineering. A discovery chat builds a brief, and nothing is planned or built until the business or product owner approves it. Product, design, and tech leads then approve the design and each epic. Every task carries Given/When/Then acceptance criteria, an out-of-scope list, and the decisions already made, each linked to the requirement it came from. The team's own coding agent builds the task (Claude Code, Codex, Gemini, Copilot, Kiro, or Antigravity), run through the nTra CLI on the team's machines or in a throwaway cloud machine per run. nTra re-runs the checks, a second AI provider reviews the change, and nothing merges until an engineer approves. Plans are Launch ($59/month) and Build ($79/month), billed by credits, plus an invite-only free tier and Enterprise on request.
+
+**Why it's interesting:** The sign-off chain starts with business and product people, not the developer running the agent, and every task traces back to a requirement a person approved. That is close to Enso Method's stakeholder loop and to Speclr's discovery step, but nTra carries it through to the build and merge. It also drives whichever coding agent the team already uses instead of shipping its own.
+
+**Gap assessment:** Noted here rather than profiled. It is closed source and hosted, so every claim above traces to the vendor's site (home, how-it-works, and pricing pages, fetched 2026-11-30) and none could be inspected. The site shows four customer logos but publishes no user numbers, case studies, changelog, or release dates; the only date found is the footer's "© 2026", so the request's "updated in November 2026" could not be confirmed. The free tier is invite-only while the page's own description says it is "coming soon". Web search turned up no independent coverage. Vendor-submitted, with the affiliation disclosed in the issue. No heatmap scores, per the scoring policy. Revisit for an emerging-tier profile when the vendor publishes docs or a changelog that can be checked, and there is independent evidence of use (public case studies, a self-serve tier, or third-party write-ups).
+
+**Sources:**
+- [ntra.ai](https://ntra.ai) ([how it works](https://ntra.ai/how-it-works), [pricing](https://ntra.ai/pricing); fetched 2026-11-30)
+- [Inclusion request #87](https://github.com/cameronsjo/spec-compare/issues/87)
+
+---
+
 ## Updates to Existing Tools
 
 ### July 2026 sweep
