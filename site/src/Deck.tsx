@@ -36,7 +36,7 @@ export function Deck({ picked, onToggle, onOpen, onFaceOff, onClear }: DeckProps
   return (
     <section className="deck stack stack--md" aria-labelledby="deck-title">
       <header className="deck-head">
-        <h2 id="deck-title" className="deck-title">
+        <h2 id="deck-title" className="deck-title t-display">
           The deck
         </h2>
         <p className="deck-lede">

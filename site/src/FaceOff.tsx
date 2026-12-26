@@ -36,7 +36,7 @@ export function FaceOff({ a, b, scenarioId, onScenarioChange, onBack, onSwap, on
   return (
     <section className="faceoff stack stack--lg" aria-labelledby="faceoff-title">
       <div className="faceoff-nav cluster">
-        <button type="button" className="btn btn--link" onClick={onBack}>
+        <button type="button" className="btn btn--link back-link" onClick={onBack}>
           <i data-icon="arrow-left" aria-hidden="true" />
           Deck
         </button>

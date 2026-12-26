@@ -6,7 +6,7 @@
 export function Disclosure() {
   return (
     <section className="disclosure stack stack--md">
-      <h2 className="profile-name">Disclosure</h2>
+      <h2 className="profile-name t-display">Disclosure</h2>
       <p className="prose">
         Built with the{' '}
         <a className="repo-link" href="https://cameronsjo.github.io/artificer/" target="_blank" rel="noreferrer">

@@ -9,18 +9,16 @@ import { ASSESSED_AS_OF, SWEPT_AS_OF } from './types'
 export function About() {
   return (
     <section className="about stack stack--md">
-      <h2 className="profile-name">About this build</h2>
+      <h2 className="profile-name t-display">About this build</h2>
       <p className="lede t-body-lg">
         {tools.length} spec-driven-development tools, one <b className="anchor">workflow</b> apiece. Step the same
         change through every core tool in lockstep and watch where the loops diverge — then compare them{' '}
         <b className="anchor">feature-for-feature</b> and <b className="anchor">across use cases</b>.
       </p>
-      <div className="masthead-meta cluster" aria-label="At a glance">
-        <span className="badge badge--ghost">{tools.length} tools</span>
-        <span className="badge badge--ghost">{coreTools.length} full workflows</span>
-        <span className="badge badge--ghost">7-dimension scoring</span>
-        <span className="badge badge--ghost">latest assessment {ASSESSED_AS_OF}</span>
-      </div>
+      {/* Plain words, not badges: a badge marks an exception. */}
+      <p className="masthead-meta">
+        {tools.length} tools · {coreTools.length} full workflows · 7-dimension scoring · latest assessment {ASSESSED_AS_OF}
+      </p>
 
       <h3 className="profile-list-head">How the scores are derived</h3>
       <p className="prose">
