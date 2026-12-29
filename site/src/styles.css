@@ -1103,13 +1103,17 @@ body {
 }
 .tool-card__top {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: var(--s-xs);
 }
+/* At least as wide as its longest word, so the tier moves down before a name
+   breaks. `break-word`, unlike `anywhere`, still counts the whole word. */
 .tool-card__name {
+  flex: 1 1 min-content;
   font-weight: 700;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .tool-card__tier,
 .tool-card__seat {
