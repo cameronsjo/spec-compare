@@ -188,8 +188,8 @@ export function LoopGraph({ spec, activeNodeId, activeEdge, onNodeClick }: Props
               stroke={active ? color : 'var(--dia-node-border)'}
               strokeWidth={active ? 3 : 1.5}
             />
-            {/* kind color chip on the left edge */}
-            <rect x={nodeX} y={yTop(row)} width={6} height={NODE_H} rx={3} fill={color} />
+            {/* kind color strip along the top edge */}
+            <rect x={nodeX + 4} y={yTop(row)} width={NODE_W - 8} height={4} rx={2} fill={color} />
             {/* fontSize is fixed px in a viewBox'd SVG — scales with the diagram and
                 is bounded by NODE_W/NODE_H, so it stays tuned (not token-bound). */}
             <text

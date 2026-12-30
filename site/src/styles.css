@@ -1,10 +1,18 @@
 /* App layout on top of the Artificer design system (artificer.css supplies tokens + .btn/.cluster/.card/.chip/.dot). */
 
+/* Artificer 2.0: lines group things, not boxes. Titles and prose use the body
+   face, labels the interface face, and mono is kept for data: paths, code, ids
+   and numbers. */
+:is(h1, h2, h3):not(.t-display) {
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+
 body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
 }
 
 .app {
@@ -51,10 +59,10 @@ body {
    the Artificer `.tabs` primitive (see controls.tsx TabPicker). Kept as pills
    because a filter/mode choice isn't a tablist. */
 .tab {
+  padding-inline: var(--s-sm);
   border-radius: var(--radius-sm);
 }
 .tab--active {
-  background: var(--bg-raised);
   color: var(--fg);
   box-shadow: inset 0 -2px 0 var(--accent);
 }
@@ -62,10 +70,6 @@ body {
 /* ---- legend ---- */
 .legend {
   gap: var(--s-md);
-  padding: var(--s-sm) var(--s-md);
-  background: var(--bg-raised);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
   color: var(--fg-secondary);
   flex-wrap: wrap;
 }
@@ -196,9 +200,8 @@ body {
 .node-kind {
   font-size: 0.75rem;
   color: var(--fg-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   margin-bottom: var(--s-sm);
+  font-family: var(--font-interface);
 }
 .node-note,
 .scenario-note {
@@ -207,10 +210,6 @@ body {
   font-size: 0.88rem;
   line-height: 1.5;
   margin: 0;
-}
-.scenario-note {
-  padding-left: var(--s-md);
-  border-left: 2px solid var(--border);
 }
 .score-card-head {
   display: flex;
@@ -258,6 +257,12 @@ body {
   color: var(--fg);
   font: inherit;
 }
+/* iPhones zoom the page in on a field whose text is under 16px. */
+@media (pointer: coarse), (max-width: 640px) {
+  .sort-field select {
+    font-size: 1rem;
+  }
+}
 .matrix-sort {
   display: none;
 }
@@ -303,7 +308,6 @@ body {
    anymore: the footer moved to Artificer's .colophon / .colophon__spine, which
    supplies its own type treatment). */
 .footer-fine {
-  opacity: 0.8;
   font-size: 0.78rem;
 }
 
@@ -321,12 +325,11 @@ body {
   background: var(--steel);
 }
 /* Layered on the .badge primitive (markup: `badge tier-badge tier-badge--X`) —
-   keeps only the smaller uppercase size; padding/radius/inline-flex come from
+   keeps only the smaller size; padding/radius/inline-flex come from
    .badge, the tier colors from the --core/--emerging modifiers below. */
 .tier-badge {
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-family: var(--font-interface);
+  font-size: var(--t-label-sm-size);
 }
 /* --accent-fill's only rated text color is --on-accent (5.65:1);
    accent-bright-on-fill measured 1.7:1 dark / 2.0:1 light. */
@@ -708,7 +711,6 @@ body {
 }
 .profile-name {
   margin: 0;
-  font-size: 1.4rem;
 }
 .profile-tagline {
   margin: 0;
@@ -749,10 +751,9 @@ body {
   padding: var(--s-sm) var(--s-md);
 }
 .badge-label {
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--fg-secondary);
+  font-family: var(--font-interface);
+  font-size: var(--t-label-sm-size);
 }
 .badge-value {
   font-family: var(--font-sans);
@@ -761,12 +762,10 @@ body {
 }
 .profile-scores-head,
 .profile-list-head {
-  font-family: var(--font-sans);
   font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--fg-secondary);
   margin: 0 0 var(--s-sm);
+  font-family: var(--font-interface);
 }
 .score-row {
   display: flex;
@@ -834,7 +833,6 @@ body {
 }
 .flow-node--active {
   border-color: var(--accent);
-  box-shadow: inset 2px 0 0 var(--accent);
 }
 .flow-q {
   margin: 0 0 var(--s-sm);
@@ -923,9 +921,8 @@ body {
 }
 .flow-result-label {
   font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: var(--accent-bright);
+  font-family: var(--font-interface);
 }
 .flow-result-name {
   margin: 0;
@@ -1029,10 +1026,16 @@ body {
   }
 }
 
+/* These sit where their place already says they are links. */
+.tool-card__open,
+.back-link,
+.faceoff-hero__name {
+  text-decoration: none;
+}
+
 /* ---- the deck ---- */
 .deck-title {
   margin: 0;
-  font-size: var(--t-headline-md-size);
 }
 .deck-lede {
   margin: 4px 0 0;
@@ -1100,21 +1103,24 @@ body {
 }
 .tool-card__top {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: var(--s-xs);
 }
+/* At least as wide as its longest word, so the tier moves down before a name
+   breaks. `break-word`, unlike `anywhere`, still counts the whole word. */
 .tool-card__name {
+  flex: 1 1 min-content;
   font-weight: 700;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .tool-card__tier,
 .tool-card__seat {
   flex: none;
   font-size: var(--t-label-xs-size);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--fg-secondary);
+  font-family: var(--font-interface);
 }
 .tool-card__tier--core {
   color: var(--accent);
@@ -1291,10 +1297,9 @@ body {
   text-align: center;
   font-size: var(--t-label-xs-size);
   font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   color: var(--fg-secondary);
   overflow-wrap: anywhere;
+  font-family: var(--font-interface);
 }
 .faceoff-track {
   display: flex;
@@ -1331,8 +1336,6 @@ body {
 }
 .faceoff-verdict {
   margin: 0;
-  padding-left: var(--s-md);
-  border-left: 3px solid var(--accent);
   font-family: var(--font-sans);
   font-size: var(--t-body-lg-size);
   line-height: 1.45;

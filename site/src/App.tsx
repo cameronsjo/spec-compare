@@ -106,7 +106,7 @@ export function App() {
     body = (
       <section className="stack stack--md">
         <header className="view-head">
-          <h2 className="profile-name">{heat ? 'Scores' : 'Feature matrix'}</h2>
+          <h2 className="profile-name t-display">{heat ? 'Scores' : 'Feature matrix'}</h2>
           <p className="profile-tagline">
             {heat
               ? 'Fit for seven kinds of work, scored 1 to 5. Read down a column to find the best tool for a job.'
@@ -128,7 +128,7 @@ export function App() {
     body = (
       <section className="stack stack--md">
         <header className="view-head">
-          <h2 className="profile-name">Decision guide</h2>
+          <h2 className="profile-name t-display">Decision guide</h2>
         </header>
         <DecisionGuide onSelectTool={(slug) => go({ view: 'tool', slug })} />
       </section>
@@ -150,16 +150,13 @@ export function App() {
   }
 
   return (
-    <div className="app container container--lg surface-tool" ref={appRef}>
+    <div className="app container container--lg" ref={appRef}>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
 
       {/* No menu and no theme button: three sections fit in a tab bar, and the theme follows the OS. */}
       <Appbar brand="spec-driven development" brandHref="#/" brandWhimsy contained />
-
-      {/* The page's one h1. The brand is a link, and every view starts at h2. */}
-      <h1 className="sr-only">Spec-Driven Development Tools</h1>
 
       <nav className="tabbar" aria-label="Sections">
         {TABS.map((t) => (
@@ -171,6 +168,8 @@ export function App() {
       </nav>
 
       <main id="main" className="app-main" tabIndex={-1}>
+        {/* The page's one h1. The brand is a link, and every view starts at h2. */}
+        <h1 className="sr-only">Spec-Driven Development Tools</h1>
         {body}
       </main>
 

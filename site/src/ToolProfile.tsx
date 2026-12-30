@@ -24,7 +24,7 @@ export function ToolProfile({ spec, children }: { spec: ToolSpec; children?: Rea
     <section className="profile stack stack--md">
       <header className="profile-head">
         <div className="profile-title">
-          <h2 className="profile-name">{spec.displayName}</h2>
+          <h2 className="profile-name t-display">{spec.displayName}</h2>
           <span className={`badge tier-badge ${spec.tier === 'emerging' ? 'badge--steel' : 'tier-badge--core'}`}>{spec.tier}</span>
         </div>
         <p className="profile-tagline">{spec.tagline}</p>

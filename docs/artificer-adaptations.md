@@ -3,6 +3,23 @@
 How this project bends the Artificer design system, and why. Each entry mirrors a
 feedback issue filed upstream.
 
+## 2026-12-26 · Artificer 2.0 look (unreleased)
+
+Artificer 2.0 is merged upstream but not on npm yet, so `package.json` still
+pins the current version. **Bump it to 2.0 before merging.**
+
+- Titles use `.t-display`. `.surface-tool` is gone from the app root, so prose and
+  labels leave mono; mono stays for diagram labels, commands and scores.
+- Lost: the box around the color key, uppercase labels, pill backgrounds on the
+  current tab, and every colored left edge. Diagram steps carry their color along
+  the top. The tool cards stay cards, because the page is a deck.
+- Facts in the About header are plain words, not badges.
+- The sort fields are 16px on phones, because iPhones zoom the page in on a field
+  under that.
+- The theme still follows the OS, with no switch.
+- Also fixed, from an axe scan: the hidden `<h1>` now sits inside `<main>`, and the
+  Disclosure fine print is no longer faded below readable contrast.
+
 ## 2026-11-30 · Tab bar replaces the drawer, sidebar, and theme toggle
 
 The trading-card redesign has three top-level sections (Deck, Scores, Guide), so
